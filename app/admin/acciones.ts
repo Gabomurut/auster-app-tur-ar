@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { Estado } from "@/components/formulario";
 import { db } from "@/lib/db";
-import { ajustes, banners, consultas, intentos, tours, type Ajustes, type Dia } from "@/lib/esquema";
+import { ajustes, banners, consultas, intentos, tours, type Ajustes, type Dia, type Opcion } from "@/lib/esquema";
 import { abrirSesion, cerrarSesion, credencialesValidas, exigirSesion, origen } from "@/lib/sesion";
 import { ESTADOS, REGIONES, TIPOS } from "@/lib/sitio";
 import { slugify } from "@/lib/util";
@@ -64,6 +64,13 @@ export async function guardarTour(_: Estado, d: FormData): Promise<Estado> {
   if (!titulo) return { error: "Falta el título del viaje." };
   const crudo = texto(d, "precio", 20).replace(/[.\s$]/g, "");
   if (crudo && !/^\d{1,9}$/.test(crudo)) return { error: "El precio va en números enteros, sin centavos. Ejemplo: 1890." };
+  const opciones: Opcion[] = [];
+  for (const [i, n] of d.getAll("opNombre").entries()) {
+    const nombre = String(n).trim().slice(0, 160), detalle = String(d.getAll("opDetalle")[i] ?? "").trim().slice(0, 200), p = String(d.getAll("opPrecio")[i] ?? "").replace(/[.\s$]/g, "");
+    if (!nombre) { if (detalle || p) return { error: "A una de las opciones le falta el nombre." }; continue; }
+    if (p && !/^\d{1,9}$/.test(p)) return { error: `Revisá el precio de "${nombre}": va en números enteros.` };
+    opciones.push({ nombre, detalle, precio: p ? Number(p) : null });
+  }
   const itinerarioUrl = texto(d, "itinerarioUrl", 600);
   if (itinerarioUrl && !esWeb(itinerarioUrl)) return { error: "El enlace al itinerario tiene que empezar con https://" };
   const fecha = (k: string) => { const f = texto(d, k, 10); return /^\d{4}-\d{2}-\d{2}$/.test(f) ? f : null; };
@@ -76,7 +83,7 @@ export async function guardarTour(_: Estado, d: FormData): Promise<Estado> {
     resumen: texto(d, "resumen", 240), descripcion: texto(d, "descripcion", 12000),
     regiones: REGIONES.filter((r) => d.getAll("regiones").includes(r)), tipos: TIPOS.filter((t) => d.getAll("tipos").includes(t)),
     fechaTexto: texto(d, "fechaTexto", 120), duracion: texto(d, "duracion", 80),
-    precio: crudo ? Number(crudo) : null, moneda: d.get("moneda") === "ARS" ? "ARS" : "USD",
+    precio: crudo ? Number(crudo) : null, moneda: d.get("moneda") === "ARS" ? "ARS" : "USD", precioNota: texto(d, "precioNota", 90), opciones,
     incluye: lineas(d, "incluye"), noIncluye: lineas(d, "noIncluye"),
     itinerario: dias.filter((x) => x.titulo || x.detalle), itinerarioUrl,
     portada: imagenes(d, "portada")[0] ?? "", galeria: imagenes(d, "galeria"),

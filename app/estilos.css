@@ -161,3 +161,4 @@ textarea { resize: vertical; }
 .fuente { margin: 20px 0 0; font-size: .92rem; color: #55524d; } .gmaps { font: 500 1rem Roboto, Arial, sans-serif; color: #5e5e5e; white-space: nowrap; margin-right: 10px; }
 @media (max-width: 1000px) { .resenas li { flex-basis: calc((100% - 24px) / 2); } }
 @media (max-width: 640px) { .resenas li { flex-basis: 88%; } .flechas { display: none; } }
+.precios { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--linea); } .precios li { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--linea); } .precios span { display: block; color: var(--gris); font-size: .95rem; } .precios strong { font: 800 1.25rem var(--titulo); white-space: nowrap; } .ficha .nota { color: var(--gris); font-size: .92rem; }

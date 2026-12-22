@@ -1,6 +1,7 @@
 import { boolean, date, index, integer, jsonb, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 
 export type Dia = { titulo: string; detalle: string };
+export type Opcion = { nombre: string; detalle: string; precio: number | null };
 
 export const tours = pgTable("tours", {
   id: serial().primaryKey(),
@@ -14,6 +15,8 @@ export const tours = pgTable("tours", {
   duracion: text().notNull().default(""),
   precio: integer(),
   moneda: text().notNull().default("USD"),
+  precioNota: text().notNull().default("por persona"),
+  opciones: jsonb().$type<Opcion[]>().notNull().default([]),
   incluye: text().array().notNull().default([]),
   noIncluye: text().array().notNull().default([]),
   itinerario: jsonb().$type<Dia[]>().notNull().default([]),

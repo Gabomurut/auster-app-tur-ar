@@ -20,6 +20,12 @@ export function Ficha({ tour, previa, cotizacion }: { tour: Tour; previa?: boole
           {tour.resumen && <p className="bajada">{tour.resumen}</p>}
           {tour.descripcion.split(/\n\s*\n/).filter(Boolean).map((x, i) => <p key={i} className="parrafo">{x}</p>)}
 
+          {tour.opciones.length > 0 && (
+            <section><h2>Opciones y precios</h2>
+              <ul className="precios">{tour.opciones.map((o, i) => <li key={i}><div><b>{o.nombre}</b>{o.detalle && <span>{o.detalle}</span>}</div><strong>{precio(o.precio, tour.moneda) ?? "A consultar"}</strong></li>)}</ul>
+              {tour.precioNota && <p className="nota">Precios {tour.precioNota}.</p>}
+            </section>
+          )}
           {tour.itinerario.length > 0 && (
             <section><h2>Itinerario</h2>
               <ol className="dias">{tour.itinerario.map((d, i) => <li key={i}><h3>Día {i + 1}{d.titulo && `: ${d.titulo}`}</h3>{d.detalle && <p className="parrafo">{d.detalle}</p>}</li>)}</ol>
@@ -36,7 +42,7 @@ export function Ficha({ tour, previa, cotizacion }: { tour: Tour; previa?: boole
           )}
         </div>
         <aside className="ficha-datos">
-          <p className="ficha-precio"><small>{p ? "Desde" : "Precio"}</small>{p ?? "A consultar"}{p && <small>por persona</small>}</p>
+          <p className="ficha-precio"><small>{p ? "Desde" : "Precio"}</small>{p ?? "A consultar"}{p && tour.precioNota && <small>{tour.precioNota}</small>}</p>
           {pesos && <p className="nota">{pesos}</p>}
           {(lugares || valido) && <p className="urgencia">{lugares && <b>{lugares}</b>}{valido && <span>{valido}</span>}</p>}
           <dl>

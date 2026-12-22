@@ -14,6 +14,10 @@ export default async function Inicio() {
   const cuenta = (campo: "regiones" | "tipos", v: string) => tours.filter((t) => t[campo].includes(v)).length;
   const regiones = REGIONES.map((r) => ({ r, n: cuenta("regiones", r), foto: a.destinos[r] || tours.find((t) => t.portada && t.regiones.includes(r))?.portada || "" })).filter((x) => x.n);
   const tipos = TIPOS.filter((t) => cuenta("tipos", t));
+  // Se elige la grilla según la cantidad, para que no queden filas incompletas
+  const muestra = tours.slice(0, 7);
+  const grande = muestra.length % 3 === 1 || muestra.length === 5;
+  const grilla = muestra.length === 2 || muestra.length === 5 ? "grilla mixta par" : "grilla mixta";
   return (
     <>
       {banners.length ? <Portada banners={banners} /> : <h1 className="oculto">{sitio.nombre}</h1>}
@@ -26,9 +30,9 @@ export default async function Inicio() {
       )}
 
       <section className="caja seccion">
-        <div className="titular"><h2>Próximos viajes</h2>{tours.length > 5 && <Link href="/viajes">Ver los {tours.length} viajes</Link>}</div>
+        <div className="titular"><h2>Próximos viajes</h2>{tours.length > 7 && <Link href="/viajes">Ver los {tours.length} viajes</Link>}</div>
         {tours.length ? (
-          <div className={tours.length === 2 ? "grilla par" : "grilla mixta"}>{tours.slice(0, 5).map((t, i) => <Tarjeta key={t.id} tour={t} grande={i === 0 && tours.length !== 2} cotizacion={a.cotizacion} />)}</div>
+          <div className={grilla}>{muestra.map((t, i) => <Tarjeta key={t.id} tour={t} grande={grande && i === 0} cotizacion={a.cotizacion} />)}</div>
         ) : (
           <p className="vacio">Estamos armando las próximas salidas. <a href={whatsapp("Hola, quiero consultar por un viaje.")}>Escribinos por WhatsApp</a> y te contamos qué se viene.</p>
         )}

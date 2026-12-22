@@ -22,6 +22,7 @@ export function Tarjeta({ tour, grande, cotizacion }: { tour: Tour; grande?: boo
           {tour.duracion && <div><dt>Duración</dt><dd>{tour.duracion}</dd></div>}
           <div className="tarjeta-precio"><dt>{p ? "Desde" : "Precio"}</dt><dd>{p ?? "A consultar"}</dd></div>
         </dl>
+        {p && tour.precioNota && tour.precioNota !== "por persona" && <p className="pesos">{tour.precioNota.charAt(0).toUpperCase() + tour.precioNota.slice(1)}</p>}
         {pesos && <p className="pesos">{pesos}</p>}
       </div>
     </Link>

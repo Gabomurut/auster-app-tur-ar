@@ -2,7 +2,7 @@ import { guardarTour } from "@/app/admin/acciones";
 import type { Tour } from "@/lib/esquema";
 import { REGIONES, TIPOS } from "@/lib/sitio";
 import { Formulario } from "./formulario";
-import { EditorDias, Fotos } from "./panel";
+import { EditorDias, Fotos, ListaEditable } from "./panel";
 
 export function FormTour({ t }: { t?: Tour }) {
   const tildes = (name: "regiones" | "tipos", ops: string[]) => ops.map((o) => <label key={o}><input type="checkbox" name={name} value={o} defaultChecked={t?.[name].includes(o)} />{o}</label>);
@@ -18,10 +18,17 @@ export function FormTour({ t }: { t?: Tour }) {
       <label>Duración<input name="duracion" maxLength={80} placeholder="8 días / 7 noches" defaultValue={t?.duracion} /></label>
       <label>Moneda<select name="moneda" defaultValue={t?.moneda ?? "USD"}><option value="USD">Dólares (USD)</option><option value="ARS">Pesos ($)</option></select></label>
       <label>Precio desde, por persona<input name="precio" inputMode="numeric" maxLength={14} defaultValue={t?.precio?.toLocaleString("es-AR") ?? ""} /><p className="ayuda">Vacío muestra “A consultar”.</p></label>
+      <label className="ancho">Aclaración del precio<input name="precioNota" maxLength={90} defaultValue={t?.precioNota ?? "por persona"} /><p className="ayuda">Va al lado del precio. Ejemplo: por persona en base doble.</p></label>
       <label>Lugares disponibles<input name="cupos" type="number" min={0} max={9999} defaultValue={t?.cupos ?? ""} /><p className="ayuda">Con 10 o menos avisa “Quedan N lugares”. Con 0, “Completo”. Vacío no muestra nada.</p></label>
       <label>Precio válido hasta<input name="precioHasta" type="date" defaultValue={t?.precioHasta ?? ""} /><p className="ayuda">Opcional. El aviso se quita solo al vencer.</p></label>
       <div className="ancho"><span className="campo">Destino</span><div className="opciones">{tildes("regiones", REGIONES)}</div></div>
       <div className="ancho"><span className="campo">Tipo de viaje</span><div className="opciones">{tildes("tipos", TIPOS)}</div></div>
+
+      <fieldset className="bloque"><legend>Opciones y precios</legend>
+        <p className="ayuda ancho">Para viajes con varios hoteles, fechas o bases. En “Precio desde” poné el más bajo.</p>
+        <ListaEditable agregar="Agregar opción" inicial={(t?.opciones ?? []).map((o) => ({ opNombre: o.nombre, opDetalle: o.detalle, opPrecio: o.precio?.toLocaleString("es-AR") ?? "" }))}
+          campos={[{ name: "opNombre", titulo: "Hotel u opción" }, { name: "opDetalle", titulo: "Detalle (fecha, régimen)" }, { name: "opPrecio", titulo: "Precio por persona" }]} />
+      </fieldset>
 
       <fieldset className="bloque"><legend>Fotos</legend>
         <Fotos name="portada" titulo="Foto principal" ayuda="Horizontal, de 1600 píxeles de ancho o más. Hasta 10 MB." inicial={[t?.portada ?? ""]} />
