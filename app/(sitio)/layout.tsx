@@ -12,6 +12,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <nav aria-label="Principal">
             <Link href="/viajes">Viajes</Link>
             <Link href="/viajes?tipo=Salidas+grupales" className="solo-ancho">Salidas grupales</Link>
+            <Link href="/#nosotros" className="solo-ancho">Nosotros</Link>
             <Link href="/contacto">Contacto</Link>
             <a href={whatsapp("Hola, quiero consultar por un viaje.")} className="boton chico solo-ancho">WhatsApp</a>
           </nav>

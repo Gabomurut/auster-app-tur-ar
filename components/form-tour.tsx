@@ -18,6 +18,8 @@ export function FormTour({ t }: { t?: Tour }) {
       <label>Duración<input name="duracion" maxLength={80} placeholder="8 días / 7 noches" defaultValue={t?.duracion} /></label>
       <label>Moneda<select name="moneda" defaultValue={t?.moneda ?? "USD"}><option value="USD">Dólares (USD)</option><option value="ARS">Pesos ($)</option></select></label>
       <label>Precio desde, por persona<input name="precio" inputMode="numeric" maxLength={14} defaultValue={t?.precio?.toLocaleString("es-AR") ?? ""} /><p className="ayuda">Vacío muestra “A consultar”.</p></label>
+      <label>Lugares disponibles<input name="cupos" type="number" min={0} max={9999} defaultValue={t?.cupos ?? ""} /><p className="ayuda">Con 10 o menos avisa “Quedan N lugares”. Con 0, “Completo”. Vacío no muestra nada.</p></label>
+      <label>Precio válido hasta<input name="precioHasta" type="date" defaultValue={t?.precioHasta ?? ""} /><p className="ayuda">Opcional. El aviso se quita solo al vencer.</p></label>
       <div className="ancho"><span className="campo">Destino</span><div className="opciones">{tildes("regiones", REGIONES)}</div></div>
       <div className="ancho"><span className="campo">Tipo de viaje</span><div className="opciones">{tildes("tipos", TIPOS)}</div></div>
 

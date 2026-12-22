@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { Estado } from "@/components/formulario";
 import { db } from "@/lib/db";
-import { banners, consultas, intentos, tours, type Dia } from "@/lib/esquema";
+import { ajustes, banners, consultas, intentos, tours, type Ajustes, type Dia } from "@/lib/esquema";
 import { abrirSesion, cerrarSesion, credencialesValidas, exigirSesion, origen } from "@/lib/sesion";
 import { ESTADOS, REGIONES, TIPOS } from "@/lib/sitio";
 import { slugify } from "@/lib/util";
@@ -66,7 +66,9 @@ export async function guardarTour(_: Estado, d: FormData): Promise<Estado> {
   if (crudo && !/^\d{1,9}$/.test(crudo)) return { error: "El precio va en números enteros, sin centavos. Ejemplo: 1890." };
   const itinerarioUrl = texto(d, "itinerarioUrl", 600);
   if (itinerarioUrl && !esWeb(itinerarioUrl)) return { error: "El enlace al itinerario tiene que empezar con https://" };
-  const mostrarHasta = texto(d, "mostrarHasta", 10);
+  const fecha = (k: string) => { const f = texto(d, k, 10); return /^\d{4}-\d{2}-\d{2}$/.test(f) ? f : null; };
+  const cupos = texto(d, "cupos", 6);
+  if (cupos && !/^\d{1,4}$/.test(cupos)) return { error: "Los lugares disponibles van en números enteros." };
   const dias = d.getAll("diaTitulo").map((t, i): Dia => ({ titulo: String(t).trim().slice(0, 160), detalle: String(d.getAll("diaDetalle")[i] ?? "").trim().slice(0, 3000) }));
 
   const valores = {
@@ -79,7 +81,7 @@ export async function guardarTour(_: Estado, d: FormData): Promise<Estado> {
     itinerario: dias.filter((x) => x.titulo || x.detalle), itinerarioUrl,
     portada: imagenes(d, "portada")[0] ?? "", galeria: imagenes(d, "galeria"),
     destacado: d.get("destacado") === "1", publicado: d.get("publicado") === "1",
-    mostrarHasta: /^\d{4}-\d{2}-\d{2}$/.test(mostrarHasta) ? mostrarHasta : null, actualizado: new Date(),
+    mostrarHasta: fecha("mostrarHasta"), precioHasta: fecha("precioHasta"), cupos: cupos ? Number(cupos) : null, actualizado: new Date(),
   };
   if (id) {
     const r = await db.update(tours).set(valores).where(eq(tours.id, id)).returning({ id: tours.id });
@@ -104,7 +106,7 @@ export async function duplicarTour(d: FormData) {
   const [t] = await db.select().from(tours).where(eq(tours.id, id)); if (!t) return;
   const { id: _i, creado: _c, actualizado: _a, ...resto } = t;
   const titulo = `${t.titulo} (copia)`;
-  const [n] = await db.insert(tours).values({ ...resto, titulo, slug: await slugLibre(slugify(titulo), null), publicado: false, destacado: false, mostrarHasta: null }).returning({ id: tours.id });
+  const [n] = await db.insert(tours).values({ ...resto, titulo, slug: await slugLibre(slugify(titulo), null), publicado: false, destacado: false, mostrarHasta: null, precioHasta: null, cupos: null }).returning({ id: tours.id });
   redirect(`/admin/tours/${n.id}`);
 }
 export async function eliminarTour(d: FormData) {
@@ -140,6 +142,29 @@ export async function eliminarBanner(d: FormData) {
   const id = numero(d, "id"); if (!id) return;
   await db.delete(banners).where(eq(banners.id, id));
   actualizarSitio();
+}
+
+/* ---- Contenido general ---- */
+export async function guardarAjustes(_: Estado, d: FormData): Promise<Estado> {
+  await exigirSesion();
+  const crudo = texto(d, "cotizacion", 12).replace(/[.\s$]/g, "");
+  if (crudo && !/^[1-9]\d{0,6}$/.test(crudo)) return { error: "La cotización va en pesos enteros. Ejemplo: 1450." };
+  const url = texto(d, "resenasUrl", 600);
+  if (url && !esWeb(url)) return { error: "El enlace a las reseñas tiene que empezar con https://" };
+  const lista = <K extends string>(claves: readonly K[]) =>
+    d.getAll(claves[0]).slice(0, 40).map((_x, i) => Object.fromEntries(claves.map((k) => [k, String(d.getAll(k)[i] ?? "").replace(/\r\n/g, "\n").trim().slice(0, 2000)])) as Record<K, string>);
+  const datos: Ajustes = {
+    cotizacion: crudo ? Number(crudo) : null,
+    resenas: { url, puntaje: texto(d, "resenasPuntaje", 5), cantidad: texto(d, "resenasCantidad", 10) },
+    cifras: lineas(d, "cifras").slice(0, 5),
+    nosotros: { titulo: texto(d, "nosotrosTitulo", 120), texto: texto(d, "nosotrosTexto", 4000), foto: imagenes(d, "nosotrosFoto")[0] ?? "" },
+    destinos: Object.fromEntries(REGIONES.map((r) => [r, imagenes(d, `destino:${r}`)[0] ?? ""]).filter(([, u]) => u)),
+    testimonios: lista(["nombre", "viaje", "texto"] as const).filter((t) => t.nombre && t.texto),
+    preguntas: lista(["pregunta", "respuesta"] as const).filter((q) => q.pregunta && q.respuesta),
+  };
+  await db.insert(ajustes).values({ id: 1, datos }).onConflictDoUpdate({ target: ajustes.id, set: { datos } });
+  actualizarSitio();
+  return { ok: "Guardado y publicado." };
 }
 
 /* ---- Consultas ---- */

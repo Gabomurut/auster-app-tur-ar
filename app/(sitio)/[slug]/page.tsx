@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { Ficha } from "@/components/ficha";
-import { tourPorSlug } from "@/lib/consultas-db";
+import { leerAjustes, tourPorSlug } from "@/lib/consultas-db";
 import { foto } from "@/lib/util";
 
 export const revalidate = 3600;
@@ -22,5 +22,5 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function Pagina({ params }: P) {
   const t = await buscar((await params).slug);
   if (!t) notFound();
-  return <Ficha tour={t} />;
+  return <Ficha tour={t} cotizacion={(await leerAjustes()).cotizacion} />;
 }

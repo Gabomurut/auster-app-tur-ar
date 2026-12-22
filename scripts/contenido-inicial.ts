@@ -1,8 +1,27 @@
 // Viajes tomados de austerviajes.tur.ar en agosto de 2026. Entran como borrador
 // porque sus fechas ya pasaron: sirven de base para cargar la temporada nueva.
-import type { banners, tours } from "../lib/esquema";
+import type { Ajustes, banners, tours } from "../lib/esquema";
 
 const nube = "https://res.cloudinary.com/dk5t4izmf/image/upload";
+
+export const ajustesIniciales: Ajustes = {
+  cotizacion: null,
+  resenas: { url: "https://maps.google.com/maps?cid=13260530653131387135", puntaje: "5,0", cantidad: "116" },
+  cifras: ["Viajando desde 2016", "Más de 100 grupos", "Más de 1.000 pasajeros"],
+  nosotros: {
+    titulo: "Un equipo que viaja, no un buscador",
+    texto: "Somos la división de viajes de Auster, un equipo de Buenos Aires que organiza viajes desde 2016. Armamos paquetes, salidas grupales y viajes a medida por Argentina y el mundo.\n\nTambién recibimos grupos en el país con Auster DMC y acompañamos giras y eventos deportivos con Auster Sports. Esa experiencia es la que ponemos en tu viaje.",
+    foto: `${nube}/v1756505272/stadium_rpfmnl.jpg`,
+  },
+  destinos: { Argentina: `${nube}/v1757465528/salta_portada_uijpwi.jpg` },
+  testimonios: [],
+  preguntas: [
+    { pregunta: "¿Cómo reservo un viaje?", respuesta: "Completá el formulario del viaje que te interesa o escribinos por WhatsApp. Te confirmamos disponibilidad y precio, y te explicamos cómo seguir. Consultar no te compromete a nada." },
+    { pregunta: "¿Qué incluye el precio?", respuesta: "Cada viaje detalla qué incluye y qué no. Si algo no te queda claro, preguntanos antes de reservar." },
+    { pregunta: "¿Puedo cambiar las fechas o el hotel?", respuesta: "En muchos viajes sí, según disponibilidad. Las salidas grupales tienen fecha fija. Contanos qué necesitás y te decimos qué alternativas hay." },
+    { pregunta: "¿Arman viajes a medida?", respuesta: "Sí, para parejas, familias, amigos y grupos. Contanos destino, fechas y cuántos son." },
+  ],
+};
 
 export const bannerInicial: typeof banners.$inferInsert = {
   titulo: "Elegí el destino. Del resto nos ocupamos nosotros.",

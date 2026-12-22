@@ -14,6 +14,7 @@ export function Menu({ nuevas }: { nuevas: number }) {
     <nav aria-label="Panel">
       <Link href="/admin" aria-current={es("/admin")}>Viajes</Link>
       <Link href="/admin/portada" aria-current={es("/admin/portada")}>Portada</Link>
+      <Link href="/admin/contenido" aria-current={es("/admin/contenido")}>Contenido</Link>
       <Link href="/admin/consultas" aria-current={es("/admin/consultas")}>Consultas{nuevas > 0 && <span className="cuenta">{nuevas}<span className="oculto"> nuevas</span></span>}</Link>
     </nav>
   );
@@ -107,6 +108,24 @@ export function EditorDias({ inicial }: { inicial: Dia[] }) {
         </div>
       ))}
       <button type="button" className="boton claro chico" onClick={() => setDias([...dias, { titulo: "", detalle: "", clave: Date.now() }])}>Agregar día</button>
+    </div>
+  );
+}
+
+type Campo = { name: string; titulo: string; largo?: boolean };
+export function ListaEditable({ campos, inicial, agregar }: { campos: Campo[]; inicial: Record<string, string>[]; agregar: string }) {
+  const [filas, setFilas] = useState(() => inicial.map((valores, clave) => ({ valores, clave })));
+  return (
+    <div className="editor-dias">
+      {filas.map((f) => (
+        <div className="dia" key={f.clave}>
+          {campos.map((c) => (
+            <label key={c.name}>{c.titulo}{c.largo ? <textarea name={c.name} rows={3} maxLength={2000} defaultValue={f.valores[c.name]} /> : <input name={c.name} maxLength={200} defaultValue={f.valores[c.name]} />}</label>
+          ))}
+          <div><button type="button" className="enlace peligro" onClick={() => setFilas(filas.filter((x) => x !== f))}>Quitar</button></div>
+        </div>
+      ))}
+      <button type="button" className="boton claro chico" onClick={() => setFilas([...filas, { valores: {}, clave: Date.now() }])}>{agregar}</button>
     </div>
   );
 }

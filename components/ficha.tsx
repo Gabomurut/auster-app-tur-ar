@@ -1,11 +1,16 @@
 import type { Tour } from "@/lib/esquema";
 import { sitio, whatsapp } from "@/lib/sitio";
-import { foto, precio } from "@/lib/util";
+import { disponibilidad, enPesos, foto, precio, vigencia } from "@/lib/util";
 import { FormConsulta } from "./consulta";
 import { Foto } from "./foto";
 
-export function Ficha({ tour, previa }: { tour: Tour; previa?: boolean }) {
+export function Ficha({ tour, previa, cotizacion }: { tour: Tour; previa?: boolean; cotizacion: number | null }) {
   const p = precio(tour.precio, tour.moneda);
+  const pesos = enPesos(tour, cotizacion);
+  const lugares = disponibilidad(tour.cupos);
+  const valido = vigencia(tour.precioHasta);
+  const completo = tour.cupos === 0;
+  const wa = whatsapp(`Hola, quiero consultar por "${tour.titulo}". ${sitio.url}/${tour.slug}`);
   return (
     <article>
       <div className="ficha-foto"><Foto url={tour.portada} alt="" ancho={2000} alto={900} prioridad sustituto={tour.regiones[0]} /></div>
@@ -32,21 +37,34 @@ export function Ficha({ tour, previa }: { tour: Tour; previa?: boolean }) {
         </div>
         <aside className="ficha-datos">
           <p className="ficha-precio"><small>{p ? "Desde" : "Precio"}</small>{p ?? "A consultar"}{p && <small>por persona</small>}</p>
+          {pesos && <p className="nota">{pesos}</p>}
+          {(lugares || valido) && <p className="urgencia">{lugares && <b>{lugares}</b>}{valido && <span>{valido}</span>}</p>}
           <dl>
             {tour.fechaTexto && <div><dt>Salida</dt><dd>{tour.fechaTexto}</dd></div>}
             {tour.duracion && <div><dt>Duración</dt><dd>{tour.duracion}</dd></div>}
             {tour.regiones.length > 0 && <div><dt>Destino</dt><dd>{tour.regiones.join(", ")}</dd></div>}
           </dl>
-          <a className="boton" href="#consultar">Consultar este viaje</a>
-          <a className="boton claro" href={whatsapp(`Hola, quiero consultar por "${tour.titulo}". ${sitio.url}/${tour.slug}`)}>Escribir por WhatsApp</a>
+          <a className="boton" href="#consultar">{completo ? "Avisarme si se libera" : "Consultar este viaje"}</a>
+          <a className="boton claro" href={wa}>Escribir por WhatsApp</a>
           {tour.itinerarioUrl && <a href={tour.itinerarioUrl} target="_blank" rel="noreferrer">Ver itinerario completo</a>}
           <p className="nota">Tarifas sujetas a disponibilidad al momento de confirmar la reserva.</p>
         </aside>
       </div>
       <section id="consultar" className="consultar"><div className="caja contacto">
-        <div><h2>Consultá por este viaje</h2><p>Te pasamos disponibilidad, formas de pago y alternativas para {tour.titulo}.</p></div>
+        {completo
+          ? <div><h2>Este viaje está completo</h2><p>Dejanos tus datos y te avisamos si se libera un lugar o abrimos otra fecha para {tour.titulo}.</p></div>
+          : <div><h2>Consultá por este viaje</h2><ol className="pasos">
+              <li><b>Nos escribís.</b> Consultar no te compromete a nada.</li>
+              <li><b>Te confirmamos</b> disponibilidad, precio y formas de pago.</li>
+              <li><b>Reservás</b> y te acompañamos hasta la vuelta.</li>
+            </ol></div>}
         {previa ? <p className="vacio">El formulario aparece acá cuando el viaje está publicado.</p> : <FormConsulta tourId={tour.id} />}
       </div></section>
+      <div className="barra-movil">
+        <span><small>{p ? "Desde" : "Precio"}</small><b>{p ?? "A consultar"}</b></span>
+        <a className="boton claro chico" href={wa}>WhatsApp</a>
+        <a className="boton chico" href="#consultar">{completo ? "Avisarme" : "Consultar"}</a>
+      </div>
     </article>
   );
 }

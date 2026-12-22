@@ -33,6 +33,10 @@ Hacelo al final, con los viajes ya cargados.
 
 Los viajes viven en `austerviajes.tur.ar/nombre-del-viaje`, igual que en WordPress. Si respetás la misma dirección (campo "Dirección en el sitio"), los enlaces viejos siguen funcionando.
 
+## Contenido del inicio
+
+Desde `/admin/contenido`: cotización del dólar, reseñas de Google, trayectoria, Quiénes somos, testimonios, preguntas frecuentes y fotos de destinos. Lo vacío no se muestra.
+
 ## Trabajar en tu máquina
 
     cp .env.example .env    # completar

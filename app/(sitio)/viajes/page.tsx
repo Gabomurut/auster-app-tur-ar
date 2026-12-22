@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Tarjeta } from "@/components/tarjeta";
-import { toursVisibles } from "@/lib/consultas-db";
+import { leerAjustes, toursVisibles } from "@/lib/consultas-db";
 import { REGIONES, TIPOS, whatsapp } from "@/lib/sitio";
 
 type P = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -17,7 +17,7 @@ export async function generateMetadata(p: P): Promise<Metadata> {
 
 export default async function Viajes(p: P) {
   const f = await leer(p);
-  const tours = await toursVisibles(f);
+  const [tours, { cotizacion }] = await Promise.all([toursVisibles(f), leerAjustes()]);
   const ruta = (c: { region?: string; tipo?: string }) => {
     const q = new URLSearchParams(Object.entries(c).filter((e): e is [string, string] => !!e[1])).toString();
     return q ? `/viajes?${q}` : "/viajes";
@@ -35,7 +35,7 @@ export default async function Viajes(p: P) {
           {TIPOS.map((t) => <Link key={t} href={ruta({ ...f, tipo: t })} aria-current={f.tipo === t}>{t}</Link>)}
         </div>
       </div>
-      {tours.length ? <div className="grilla">{tours.map((t) => <Tarjeta key={t.id} tour={t} />)}</div>
+      {tours.length ? <div className="grilla">{tours.map((t) => <Tarjeta key={t.id} tour={t} cotizacion={cotizacion} />)}</div>
         : <p className="vacio">No hay salidas publicadas con esta combinación. Probá otro destino o <a href={whatsapp(`Hola, busco un viaje: ${titulo(f)}.`)}>pedinos que te lo armemos</a>.</p>}
     </div>
   );

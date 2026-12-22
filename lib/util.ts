@@ -17,3 +17,19 @@ export function foto(url: string, ancho: number, alto?: number) {
 
 /** Fecha de hoy en Buenos Aires, AAAA-MM-DD */
 export const hoy = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" });
+
+/** Equivalente en pesos de un precio en dólares, con la cotización cargada en el panel. */
+export function enPesos(t: { precio: number | null; moneda: string }, cotizacion: number | null) {
+  if (t.moneda !== "USD" || t.precio == null || !cotizacion) return null;
+  return `Aprox. $ ${Math.round(t.precio * cotizacion).toLocaleString("es-AR")} (dólar a $ ${cotizacion.toLocaleString("es-AR")})`;
+}
+
+export function disponibilidad(cupos: number | null) {
+  if (cupos == null || cupos > 10) return null;
+  return cupos === 0 ? "Completo" : cupos === 1 ? "Queda 1 lugar" : `Quedan ${cupos} lugares`;
+}
+
+export function vigencia(hasta: string | null) {
+  if (!hasta || hasta < hoy()) return null;
+  return `Precio válido hasta el ${new Date(`${hasta}T12:00:00Z`).toLocaleDateString("es-AR", { day: "numeric", month: "long", timeZone: "UTC" })}`;
+}

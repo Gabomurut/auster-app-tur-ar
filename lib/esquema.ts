@@ -23,6 +23,8 @@ export const tours = pgTable("tours", {
   destacado: boolean().notNull().default(false),
   publicado: boolean().notNull().default(false),
   mostrarHasta: date(),
+  cupos: integer(),
+  precioHasta: date(),
   creado: timestamp({ withTimezone: true }).notNull().defaultNow(),
   actualizado: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
@@ -56,6 +58,19 @@ export const consultas = pgTable(
   },
   (t) => [index("consultas_creada").on(t.creada)],
 );
+
+export type Ajustes = {
+  cotizacion: number | null;
+  resenas: { url: string; puntaje: string; cantidad: string };
+  cifras: string[];
+  nosotros: { titulo: string; texto: string; foto: string };
+  destinos: Record<string, string>;
+  testimonios: { nombre: string; viaje: string; texto: string }[];
+  preguntas: { pregunta: string; respuesta: string }[];
+};
+
+// Una sola fila (id 1) con los contenidos generales del sitio
+export const ajustes = pgTable("ajustes", { id: integer().primaryKey(), datos: jsonb().$type<Ajustes>().notNull() });
 
 // Intentos fallidos de ingreso, para frenar pruebas de clave en serie
 export const intentos = pgTable("intentos", {

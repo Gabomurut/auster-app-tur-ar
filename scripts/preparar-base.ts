@@ -3,8 +3,8 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Pool } from "pg";
-import { banners, tours } from "../lib/esquema";
-import { bannerInicial, toursIniciales } from "./contenido-inicial";
+import { ajustes, banners, tours } from "../lib/esquema";
+import { ajustesIniciales, bannerInicial, toursIniciales } from "./contenido-inicial";
 
 async function main() {
   if (!process.env.DATABASE_URL) throw new Error("Falta DATABASE_URL. Conectá una base Postgres antes de publicar.");
@@ -16,6 +16,7 @@ async function main() {
     await db.insert(banners).values(bannerInicial);
     console.log(`Contenido inicial: ${toursIniciales.length} viajes en borrador y 1 portada.`);
   }
+  await db.insert(ajustes).values({ id: 1, datos: ajustesIniciales }).onConflictDoNothing();
   await pool.end();
   console.log("Base lista.");
 }

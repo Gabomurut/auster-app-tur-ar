@@ -1,7 +1,7 @@
 import "server-only";
 import { and, asc, desc, eq, gte, isNull, or, arrayContains, sql } from "drizzle-orm";
 import { db } from "./db";
-import { banners, tours } from "./esquema";
+import { ajustes, banners, tours, type Ajustes } from "./esquema";
 import { hoy } from "./util";
 
 const visible = () => and(eq(tours.publicado, true), or(isNull(tours.mostrarHasta), gte(tours.mostrarHasta, hoy())));
@@ -16,3 +16,6 @@ export const tourPorSlug = async (slug: string) =>
   (await db.select().from(tours).where(and(visible(), eq(tours.slug, slug))).limit(1))[0];
 
 export const bannersActivos = () => db.select().from(banners).where(eq(banners.activo, true)).orderBy(asc(banners.orden), asc(banners.id));
+
+const VACIO: Ajustes = { cotizacion: null, resenas: { url: "", puntaje: "", cantidad: "" }, cifras: [], nosotros: { titulo: "", texto: "", foto: "" }, destinos: {}, testimonios: [], preguntas: [] };
+export const leerAjustes = async (): Promise<Ajustes> => ({ ...VACIO, ...(await db.select().from(ajustes).where(eq(ajustes.id, 1)))[0]?.datos });
