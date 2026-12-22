@@ -79,6 +79,9 @@ export const intentos = pgTable("intentos", {
   cuando: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
 
+// Consultas a Google por día, para no pasar del cupo gratuito
+export const usos = pgTable("usos", { dia: date().primaryKey(), cantidad: integer().notNull().default(0) });
+
 export type Tour = typeof tours.$inferSelect;
 export type Banner = typeof banners.$inferSelect;
 export type Consulta = typeof consultas.$inferSelect;

@@ -10,6 +10,9 @@ export const sitio = {
   legal: "DAGA TURISMO S.A. EVT Legajo 16.758, Disp. 861/2016",
 };
 
+/** Ficha de Auster Viajes en Google Maps */
+export const GOOGLE_PLACE_ID = "ChIJ0yOMQNK3vJUR_zATKV_eBrg";
+
 export const REGIONES = ["Argentina", "Europa", "Asia", "Caribe y Brasil", "Latinoamérica", "Norteamérica", "Oceanía"];
 export const TIPOS = ["Paquetes", "Salidas grupales", "Deportes", "Eventos", "Recitales", "Exóticos", "Solo mujeres"];
 export const ESTADOS = { nueva: "Nueva", en_curso: "En curso", cerrada: "Cerrada" } as const;

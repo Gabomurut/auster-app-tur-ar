@@ -15,6 +15,13 @@
       "when": 1797976211935,
       "tag": "0001_mejoras",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797976639131,
+      "tag": "0002_resenas",
+      "breakpoints": true
     }
   ]
 }

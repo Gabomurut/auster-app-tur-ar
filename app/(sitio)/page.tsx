@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FormConsulta } from "@/components/consulta";
 import { Foto } from "@/components/foto";
 import { Portada } from "@/components/portada";
+import { Resenas } from "@/components/resenas";
 import { Tarjeta } from "@/components/tarjeta";
 import { bannersActivos, leerAjustes, toursVisibles } from "@/lib/consultas-db";
 import { REGIONES, sitio, TIPOS, whatsapp } from "@/lib/sitio";
@@ -46,6 +47,8 @@ export default async function Inicio() {
         </section>
       )}
 
+      {process.env.GOOGLE_PLACES_API_KEY && a.resenas.url && <Resenas url={a.resenas.url} cantidad={a.resenas.cantidad} />}
+
       {a.nosotros.titulo && a.nosotros.texto && (
         <section id="nosotros" className="nosotros">
           {a.nosotros.foto && <Foto url={a.nosotros.foto} alt="" ancho={1600} alto={1000} sizes="(max-width: 860px) 100vw, 55vw" />}
@@ -59,7 +62,7 @@ export default async function Inicio() {
 
       {a.testimonios.length > 0 && (
         <section className="caja seccion">
-          <h2>Lo que cuentan nuestros viajeros</h2>
+          <h2>Historias de nuestros viajeros</h2>
           <div className="testimonios">{a.testimonios.map((t, i) => <figure key={i}><blockquote className="parrafo">{t.texto}</blockquote><figcaption><b>{t.nombre}</b>{t.viaje && <span>{t.viaje}</span>}</figcaption></figure>)}</div>
         </section>
       )}

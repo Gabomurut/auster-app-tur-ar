@@ -22,6 +22,15 @@ Sitio público y panel de autogestión. Next.js, Postgres (Drizzle), Cloudinary,
 
 Aviso por email de cada consulta (opcional): cuenta en resend.com con el dominio verificado, y las variables `RESEND_API_KEY`, `AVISOS_DESDE` (ej. `Auster Viajes <web@tudominio>`) y `AVISOS_PARA` (uno o más emails separados por coma).
 
+## Carrusel de reseñas de Google (opcional)
+
+1. En console.cloud.google.com creá un proyecto y activá la facturación (Google la pide aunque no haya cargos).
+2. Activá **Places API (New)**.
+3. En **Credenciales** creá una clave de API y restringila a **Places API (New)**.
+4. En Vercel cargá `GOOGLE_PLACES_API_KEY` y volvé a publicar.
+
+Google entrega hasta 5 reseñas, las más relevantes, y no permite guardarlas: se piden en vivo. El sitio frena a las 32 consultas por día para no superar las 1.000 gratuitas del mes. Pasado el tope, o si Google falla, la sección no aparece ese día.
+
 ## Pasar el dominio
 
 Hacelo al final, con los viajes ya cargados.
