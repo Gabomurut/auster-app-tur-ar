@@ -11,8 +11,8 @@ async function main() {
   const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 1 });
   const db = drizzle({ client: pool, casing: "snake_case" });
   await migrate(db, { migrationsFolder: "./migraciones" });
-  if ((await db.$count(tours)) === 0 && (await db.$count(banners)) === 0) {
-    await db.insert(tours).values(toursIniciales);
+  if ((await db.$count(banners)) === 0) {
+    await db.insert(tours).values(toursIniciales).onConflictDoNothing();
     await db.insert(banners).values(bannerInicial);
     console.log(`Contenido inicial: ${toursIniciales.length} viajes en borrador y 1 portada.`);
   }
