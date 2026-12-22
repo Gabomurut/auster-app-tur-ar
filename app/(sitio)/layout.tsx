@@ -20,7 +20,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <main id="contenido">{children}</main>
       <footer className="pie">
         <div className="caja">
-          <Marca alto={56} />
+          <Marca alto={72} clara />
           <div><p>{sitio.direccion}</p><p><a href={whatsapp("Hola, quiero consultar por un viaje.")}>{sitio.telefono}</a></p><p><a href={`mailto:${sitio.email}`}>{sitio.email}</a></p></div>
           <p className="legal">{sitio.legal}</p>
         </div>

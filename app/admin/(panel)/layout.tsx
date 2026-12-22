@@ -13,7 +13,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <>
       <header className="panel-cabecera"><div className="caja">
-        <Marca alto={36} /><Menu nuevas={nuevas} />
+        <Marca alto={44} /><Menu nuevas={nuevas} />
         <Link href="/" target="_blank">Ver el sitio</Link>
         <form action={salir}><button className="enlace">Salir</button></form>
       </div></header>

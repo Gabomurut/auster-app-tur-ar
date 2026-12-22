@@ -8,7 +8,7 @@ export default async function Ingreso() {
   if (await haySesion()) redirect("/admin");
   return (
     <main className="ingreso">
-      <Marca />
+      <Marca alto={72} />
       <h1>Ingresar al panel</h1>
       {!configurado() && <p className="aviso error">Falta configurar ADMIN_EMAIL, ADMIN_PASSWORD y AUTH_SECRET (32 caracteres o más) en Vercel.</p>}
       <Formulario accion={ingresar} className="form" botones={<button className="boton">Ingresar</button>}>
