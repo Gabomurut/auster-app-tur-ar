@@ -1,0 +1,47 @@
+import { guardarTour } from "@/app/admin/acciones";
+import type { Tour } from "@/lib/esquema";
+import { REGIONES, TIPOS } from "@/lib/sitio";
+import { Formulario } from "./formulario";
+import { EditorDias, Fotos } from "./panel";
+
+export function FormTour({ t }: { t?: Tour }) {
+  const tildes = (name: "regiones" | "tipos", ops: string[]) => ops.map((o) => <label key={o}><input type="checkbox" name={name} value={o} defaultChecked={t?.[name].includes(o)} />{o}</label>);
+  return (
+    <Formulario accion={guardarTour} className="form" botones={<>
+      <button className="boton" name="publicado" value="1">{t?.publicado ? "Guardar cambios" : "Publicar"}</button>
+      <button className="boton claro" name="publicado" value="0">{t?.publicado ? "Pasar a borrador" : "Guardar borrador"}</button>
+    </>}>
+      {t && <input type="hidden" name="id" value={t.id} />}
+      <label className="ancho">Título<input name="titulo" required maxLength={160} defaultValue={t?.titulo} /></label>
+      <label className="ancho">Resumen<input name="resumen" maxLength={240} defaultValue={t?.resumen} /><p className="ayuda">Una frase. Aparece en la tarjeta del viaje y en Google.</p></label>
+      <label>Fecha de salida<input name="fechaTexto" maxLength={120} placeholder="12 de marzo de 2027" defaultValue={t?.fechaTexto} /></label>
+      <label>Duración<input name="duracion" maxLength={80} placeholder="8 días / 7 noches" defaultValue={t?.duracion} /></label>
+      <label>Moneda<select name="moneda" defaultValue={t?.moneda ?? "USD"}><option value="USD">Dólares (USD)</option><option value="ARS">Pesos ($)</option></select></label>
+      <label>Precio desde, por persona<input name="precio" inputMode="numeric" maxLength={14} defaultValue={t?.precio?.toLocaleString("es-AR") ?? ""} /><p className="ayuda">Vacío muestra “A consultar”.</p></label>
+      <div className="ancho"><span className="campo">Destino</span><div className="opciones">{tildes("regiones", REGIONES)}</div></div>
+      <div className="ancho"><span className="campo">Tipo de viaje</span><div className="opciones">{tildes("tipos", TIPOS)}</div></div>
+
+      <fieldset className="bloque"><legend>Fotos</legend>
+        <Fotos name="portada" titulo="Foto principal" ayuda="Horizontal, de 1600 píxeles de ancho o más. Hasta 10 MB." inicial={[t?.portada ?? ""]} />
+        <Fotos name="galeria" titulo="Galería" varias inicial={t?.galeria ?? []} />
+      </fieldset>
+
+      <fieldset className="bloque"><legend>Contenido</legend>
+        <label className="ancho">Descripción<textarea name="descripcion" rows={8} maxLength={12000} defaultValue={t?.descripcion} /><p className="ayuda">Dejá una línea en blanco para separar párrafos.</p></label>
+        <label>Incluye<textarea name="incluye" rows={7} defaultValue={t?.incluye.join("\n")} /><p className="ayuda">Un servicio por línea.</p></label>
+        <label>No incluye<textarea name="noIncluye" rows={7} defaultValue={t?.noIncluye.join("\n")} /><p className="ayuda">Un ítem por línea.</p></label>
+      </fieldset>
+
+      <fieldset className="bloque"><legend>Itinerario día por día</legend>
+        <EditorDias inicial={t?.itinerario ?? []} />
+        <label className="ancho">Enlace al itinerario en PDF o Drive<input name="itinerarioUrl" type="url" maxLength={600} placeholder="https://" defaultValue={t?.itinerarioUrl} /></label>
+      </fieldset>
+
+      <fieldset className="bloque"><legend>Publicación</legend>
+        <label>Mostrar hasta<input name="mostrarHasta" type="date" defaultValue={t?.mostrarHasta ?? ""} /><p className="ayuda">Pasado ese día, el viaje se retira solo del sitio.</p></label>
+        <label>Dirección en el sitio<input name="slug" maxLength={90} defaultValue={t?.slug} placeholder="Se arma con el título" /><p className="ayuda">austerviajes.tur.ar/<b>{t?.slug ?? "nombre-del-viaje"}</b></p></label>
+        <label className="tilde ancho"><input type="checkbox" name="destacado" value="1" defaultChecked={t?.destacado} />Destacar: aparece primero en el inicio</label>
+      </fieldset>
+    </Formulario>
+  );
+}
