@@ -1,11 +1,12 @@
 import { guardarTour } from "@/app/admin/acciones";
 import type { Tour } from "@/lib/esquema";
+import type { Sugerida } from "@/lib/fotos-banco";
 import { REGIONES, TIPOS } from "@/lib/sitio";
 import { Formulario } from "./formulario";
 import { EditorDias, Fotos, ListaEditable } from "./panel";
 
 /** t: viaje guardado. datos: valores iniciales de un viaje nuevo. */
-export function FormTour({ t, datos }: { t?: Tour; datos?: Partial<Tour> }) {
+export function FormTour({ t, datos, sugeridas }: { t?: Tour; datos?: Partial<Tour>; sugeridas?: Sugerida[] }) {
   const v: Partial<Tour> | undefined = t ?? datos;
   const tildes = (name: "regiones" | "tipos", ops: string[]) => ops.map((o) => <label key={o}><input type="checkbox" name={name} value={o} defaultChecked={v?.[name]?.includes(o)} />{o}</label>);
   return (
@@ -33,8 +34,8 @@ export function FormTour({ t, datos }: { t?: Tour; datos?: Partial<Tour> }) {
       </fieldset>
 
       <fieldset className="bloque"><legend>Fotos</legend>
-        <Fotos name="portada" titulo="Foto principal" ayuda="Horizontal, de 1600 píxeles de ancho o más. Hasta 10 MB." inicial={[v?.portada ?? ""]} />
-        <Fotos name="galeria" titulo="Galería" varias inicial={v?.galeria ?? []} />
+        <Fotos name="portada" titulo="Foto principal" ayuda="Horizontal, de 1600 píxeles de ancho o más. Hasta 10 MB." inicial={[v?.portada ?? ""]} sugeridas={sugeridas} />
+        <Fotos name="galeria" titulo="Galería" varias inicial={v?.galeria ?? []} sugeridas={sugeridas} />
       </fieldset>
 
       <fieldset className="bloque"><legend>Contenido</legend>

@@ -28,7 +28,9 @@ Aviso por email de cada consulta (opcional): cuenta en resend.com con el dominio
 2. Creá una clave en API Keys.
 3. En Vercel cargá `ANTHROPIC_API_KEY` y volvé a publicar.
 
-En `/admin/tours/nuevo` se sube la placa y se completa el formulario. No publica nada: hay que revisar los datos, sumar la foto y tocar Publicar. La placa no se guarda.
+En `/admin/tours/nuevo` se sube la placa y se completa el formulario. No publica nada: hay que revisar los datos y tocar Publicar. La placa no se guarda.
+
+Para que también proponga portada y galería, creá una aplicación en unsplash.com/developers y cargá su Access Key como `UNSPLASH_ACCESS_KEY`. En modo Demo permite 50 consultas por hora, unas 7 placas. Las fotos se sirven desde Unsplash y el crédito al autor aparece solo en la página del viaje: son condiciones de Unsplash.
 
 ## Carrusel de reseñas de Google (opcional)
 

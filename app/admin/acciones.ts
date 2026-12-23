@@ -3,9 +3,11 @@ import { createHash } from "node:crypto";
 import { and, asc, eq, gte, lt } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import type { Estado } from "@/components/formulario";
 import { db } from "@/lib/db";
 import { ajustes, banners, consultas, intentos, tours, type Ajustes, type Dia, type Opcion } from "@/lib/esquema";
+import { avisarUso, buscarEnBanco, type Fotos } from "@/lib/fotos-banco";
 import { leerImagen, type Lectura } from "@/lib/placa";
 import { abrirSesion, cerrarSesion, credencialesValidas, exigirSesion, origen } from "@/lib/sesion";
 import { ESTADOS, REGIONES, TIPOS } from "@/lib/sitio";
@@ -51,6 +53,13 @@ export async function leerPlaca(d: FormData): Promise<Lectura> {
   const f = d.get("placa");
   if (!(f instanceof File) || f.type !== "image/jpeg" || !f.size || f.size > 4 * 1024 * 1024) return { error: "No se pudo recibir la imagen. Probá con otra." };
   return leerImagen(f.type, Buffer.from(await f.arrayBuffer()).toString("base64"));
+}
+
+export async function buscarFotos(destino: string, busquedas: string[]): Promise<Fotos> {
+  await exigirSesion();
+  const q = (Array.isArray(busquedas) ? busquedas : []).map((b) => String(b).trim().slice(0, 80)).filter(Boolean).slice(0, 3);
+  if (!q.length) return { error: "No hay datos del destino para buscar fotos. Subilas a mano." };
+  return buscarEnBanco(String(destino).slice(0, 300), q);
 }
 
 /* ---- Viajes ---- */
@@ -99,6 +108,12 @@ export async function guardarTour(_: Estado, d: FormData): Promise<Estado> {
     destacado: d.get("destacado") === "1", publicado: d.get("publicado") === "1",
     mostrarHasta: fecha("mostrarHasta"), precioHasta: fecha("precioHasta"), cupos: cupos ? Number(cupos) : null, actualizado: new Date(),
   };
+  const fotos = [valores.portada, ...valores.galeria].filter((u) => u.startsWith("https://images.unsplash.com/"));
+  if (fotos.length) {
+    const [antes] = id ? await db.select({ portada: tours.portada, galeria: tours.galeria }).from(tours).where(eq(tours.id, id)) : [];
+    const nuevas = fotos.filter((u) => u !== antes?.portada && !antes?.galeria.includes(u));
+    after(() => avisarUso(nuevas));
+  }
   if (id) {
     const r = await db.update(tours).set(valores).where(eq(tours.id, id)).returning({ id: tours.id });
     if (!r.length) return { error: "Este viaje fue eliminado. Volvé a la lista." };

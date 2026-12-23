@@ -1,6 +1,6 @@
 import type { Tour } from "@/lib/esquema";
 import { sitio, whatsapp } from "@/lib/sitio";
-import { disponibilidad, enPesos, foto, precio, vigencia } from "@/lib/util";
+import { deUnsplash, disponibilidad, enPesos, foto, precio, vigencia } from "@/lib/util";
 import { FormConsulta } from "./consulta";
 import { Foto } from "./foto";
 
@@ -11,6 +11,8 @@ export function Ficha({ tour, previa, cotizacion }: { tour: Tour; previa?: boole
   const valido = vigencia(tour.precioHasta);
   const completo = tour.cupos === 0;
   const wa = whatsapp(`Hola, quiero consultar por "${tour.titulo}". ${sitio.url}/${tour.slug}`);
+  const autores = [...new Map([tour.portada, ...tour.galeria].map(deUnsplash).filter((x) => x?.autor && x.perfil).map((x) => [x!.perfil, x!.autor])).entries()];
+  const ref = "utm_source=auster_viajes&utm_medium=referral";
   return (
     <article>
       <div className="ficha-foto"><Foto url={tour.portada} alt="" ancho={2000} alto={900} prioridad sustituto={tour.regiones[0]} /></div>
@@ -40,6 +42,7 @@ export function Ficha({ tour, previa, cotizacion }: { tour: Tour; previa?: boole
           {tour.galeria.length > 0 && (
             <section><h2>Fotos</h2><div className="galeria">{tour.galeria.map((g, i) => <a key={i} href={foto(g, 2000)} target="_blank" rel="noreferrer"><Foto url={g} alt={`${tour.titulo}, foto ${i + 1}`} ancho={800} alto={600} sizes="(max-width: 800px) 50vw, 25vw" /></a>)}</div></section>
           )}
+          {autores.length > 0 && <p className="nota">Fotos: {autores.map(([perfil, autor], i) => <span key={perfil}>{i > 0 && ", "}<a href={`https://unsplash.com/@${perfil}?${ref}`} target="_blank" rel="noreferrer">{autor}</a></span>)} en <a href={`https://unsplash.com/?${ref}`} target="_blank" rel="noreferrer">Unsplash</a></p>}
         </div>
         <aside className="ficha-datos">
           <p className="ficha-precio"><small>{p ? "Desde" : "Precio"}</small>{p ?? "A consultar"}{p && tour.precioNota && <small>{tour.precioNota}</small>}</p>

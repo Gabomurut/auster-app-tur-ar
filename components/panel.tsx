@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useId, useState } from "react";
 import { cambiarEstado, permisoDeSubida } from "@/app/admin/acciones";
 import type { Dia } from "@/lib/esquema";
+import type { Sugerida } from "@/lib/fotos-banco";
 import { ESTADOS } from "@/lib/sitio";
 import { foto } from "@/lib/util";
 
@@ -45,7 +46,7 @@ export function SelectorEstado({ id, estado }: { id: number; estado: string }) {
   );
 }
 
-export function Fotos({ name, inicial, varias, titulo, ayuda }: { name: string; inicial: string[]; varias?: boolean; titulo: string; ayuda?: string }) {
+export function Fotos({ name, inicial, varias, titulo, ayuda, sugeridas = [] }: { name: string; inicial: string[]; varias?: boolean; titulo: string; ayuda?: string; sugeridas?: Sugerida[] }) {
   const [urls, setUrls] = useState(inicial.filter(Boolean));
   const [aviso, setAviso] = useState("");
   const [subiendo, setSubiendo] = useState(false);
@@ -92,6 +93,16 @@ export function Fotos({ name, inicial, varias, titulo, ayuda }: { name: string; 
       )}
       <input id={id} type="file" accept="image/*" multiple={varias} disabled={subiendo} onChange={(e) => { const a = [...(e.target.files ?? [])]; e.target.value = ""; if (a.length) subir(a); }} />
       <p className="ayuda" role="status">{aviso}</p>
+      {sugeridas.some((s) => !urls.includes(s.url)) && (
+        <details className="sugeridas"><summary>{varias ? "Sumar otra foto del destino" : "Cambiar por otra foto del destino"}</summary>
+          <div className="fotos">{sugeridas.filter((s) => !urls.includes(s.url)).map((s) => (
+            <figure key={s.url}>
+              <button type="button" onClick={() => setUrls((u) => (varias ? [...u, s.url] : [s.url]))}><img src={s.mini} alt={`Usar esta foto: ${s.texto || "sin descripción"}`} title={s.texto} loading="lazy" /></button>
+              <figcaption><a href={s.pagina} target="_blank" rel="noreferrer">{s.autor}</a></figcaption>
+            </figure>
+          ))}</div>
+        </details>
+      )}
     </div>
   );
 }

@@ -7,8 +7,21 @@ export function precio(valor: number | null, moneda: string) {
   return `${moneda === "ARS" ? "$" : "USD"} ${valor.toLocaleString("es-AR")}`;
 }
 
-/** Pide a Cloudinary la foto recortada y liviana. Otras direcciones pasan sin cambios. */
+/** Datos del autor de una foto de Unsplash, guardados después del # de su dirección. */
+export function deUnsplash(url: string) {
+  if (!url.startsWith("https://images.unsplash.com/")) return null;
+  const d = new URLSearchParams(url.split("#")[1] ?? ""), id = d.get("id") ?? "", autor = d.get("autor") ?? "", perfil = d.get("perfil") ?? "";
+  return { id: /^[\w-]{5,20}$/.test(id) ? id : "", autor, perfil: /^[\w-]{1,60}$/.test(perfil) ? perfil : "" };
+}
+
+/** Pide a Cloudinary o a Unsplash la foto recortada y liviana. Otras direcciones pasan sin cambios. */
 export function foto(url: string, ancho: number, alto?: number) {
+  if (url.startsWith("https://images.unsplash.com/")) {
+    const u = new URL(url);
+    u.hash = "";
+    for (const [k, v] of Object.entries({ w: String(ancho), h: alto ? String(alto) : "", fit: alto ? "crop" : "max", q: "75", auto: "format" })) if (v) u.searchParams.set(k, v);
+    return u.href;
+  }
   const marca = "/image/upload/";
   if (!url.startsWith("https://res.cloudinary.com/") || !url.includes(marca)) return url;
   const t = [alto ? `c_fill,g_auto,w_${ancho},h_${alto}` : `c_limit,w_${ancho}`, "q_auto", "f_auto"].join(",");

@@ -9,7 +9,7 @@ export function Foto({ url, alt, ancho, alto, sizes = "100vw", prioridad, sustit
   return (
     <img
       src={foto(url, ancho, alto)}
-      srcSet={url.startsWith("https://res.cloudinary.com/") ? anchos.map((a) => `${foto(url, a, Math.round((a * alto) / ancho))} ${a}w`).join(", ") : undefined}
+      srcSet={/^https:\/\/(res\.cloudinary|images\.unsplash)\.com\//.test(url) ? anchos.map((a) => `${foto(url, a, Math.round((a * alto) / ancho))} ${a}w`).join(", ") : undefined}
       sizes={sizes} alt={alt} width={ancho} height={alto}
       loading={prioridad ? "eager" : "lazy"} fetchPriority={prioridad ? "high" : undefined}
     />
