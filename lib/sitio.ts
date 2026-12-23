@@ -5,7 +5,7 @@ export const sitio = {
   descripcion: "Paquetes, salidas grupales y viajes a medida por Argentina y el mundo.",
   whatsapp: "5491168615776",
   telefono: "+54 9 11 6861-5776",
-  email: "info@austerdmc.com",
+  email: "contact@austerdmc.com",
   direccion: "Vallejos 4439, Ciudad Autónoma de Buenos Aires",
   legal: "DAGA TURISMO S.A. EVT Legajo 16.758, Disp. 861/2016",
 };
