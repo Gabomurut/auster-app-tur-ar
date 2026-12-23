@@ -7,7 +7,7 @@ const nube = "https://res.cloudinary.com/dk5t4izmf/image/upload";
 export const ajustesIniciales: Ajustes = {
   cotizacion: null,
   resenas: { url: "https://maps.google.com/maps?cid=13260530653131387135", puntaje: "5,0", cantidad: "116" },
-  cifras: ["Viajando desde 2016", "Más de 100 grupos", "Más de 1.000 pasajeros"],
+  cifras: ["Viajando desde 2016", "Más de 40 grupos", "Más de 600 pasajeros"],
   nosotros: {
     titulo: "Un equipo que viaja, no un buscador",
     texto: "Somos la división de viajes de Auster, un equipo de Buenos Aires que organiza viajes desde 2016. Armamos paquetes, salidas grupales y viajes a medida por Argentina y el mundo.\n\nTambién recibimos grupos en el país con Auster DMC y acompañamos giras y eventos deportivos con Auster Sports. Esa experiencia es la que ponemos en tu viaje.",

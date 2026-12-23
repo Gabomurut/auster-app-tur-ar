@@ -50,6 +50,13 @@
       "when": 1798032348726,
       "tag": "0006_fotos_stock",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798032834916,
+      "tag": "0007_cifras",
+      "breakpoints": true
     }
   ]
 }
