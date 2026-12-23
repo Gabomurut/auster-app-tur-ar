@@ -43,6 +43,13 @@
       "when": 1797977651536,
       "tag": "0005_flyers_diciembre",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798032348726,
+      "tag": "0006_fotos_stock",
+      "breakpoints": true
     }
   ]
 }
