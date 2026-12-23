@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import type { Estado } from "@/components/formulario";
 import { db } from "@/lib/db";
 import { ajustes, banners, consultas, intentos, tours, type Ajustes, type Dia, type Opcion } from "@/lib/esquema";
+import { leerImagen, type Lectura } from "@/lib/placa";
 import { abrirSesion, cerrarSesion, credencialesValidas, exigirSesion, origen } from "@/lib/sesion";
 import { ESTADOS, REGIONES, TIPOS } from "@/lib/sitio";
 import { slugify } from "@/lib/util";
@@ -42,6 +43,14 @@ export async function permisoDeSubida() {
   const folder = "auster-viajes";
   const signature = createHash("sha1").update(`folder=${folder}&timestamp=${timestamp}${secreto}`).digest("hex");
   return { url: `https://api.cloudinary.com/v1_1/${nube}/image/upload`, campos: { api_key, timestamp, folder, signature } } as const;
+}
+
+/* ---- Lector de placas ---- */
+export async function leerPlaca(d: FormData): Promise<Lectura> {
+  await exigirSesion();
+  const f = d.get("placa");
+  if (!(f instanceof File) || f.type !== "image/jpeg" || !f.size || f.size > 4 * 1024 * 1024) return { error: "No se pudo recibir la imagen. Probá con otra." };
+  return leerImagen(f.type, Buffer.from(await f.arrayBuffer()).toString("base64"));
 }
 
 /* ---- Viajes ---- */

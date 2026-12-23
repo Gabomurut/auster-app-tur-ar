@@ -22,6 +22,14 @@ Sitio público y panel de autogestión. Next.js, Postgres (Drizzle), Cloudinary,
 
 Aviso por email de cada consulta (opcional): cuenta en resend.com con el dominio verificado, y las variables `RESEND_API_KEY`, `AVISOS_DESDE` (ej. `Auster Viajes <web@tudominio>`) y `AVISOS_PARA` (uno o más emails separados por coma).
 
+## Cargar viajes desde una placa (opcional)
+
+1. En platform.claude.com creá una cuenta, cargá crédito y fijá un límite de gasto mensual.
+2. Creá una clave en API Keys.
+3. En Vercel cargá `ANTHROPIC_API_KEY` y volvé a publicar.
+
+En `/admin/tours/nuevo` se sube la placa y se completa el formulario. No publica nada: hay que revisar los datos, sumar la foto y tocar Publicar. La placa no se guarda.
+
 ## Carrusel de reseñas de Google (opcional)
 
 1. En console.cloud.google.com creá un proyecto y activá la facturación (Google la pide aunque no haya cargos).

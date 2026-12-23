@@ -163,3 +163,6 @@ textarea { resize: vertical; }
 @media (max-width: 1000px) { .resenas li { flex-basis: calc((100% - 24px) / 2); } }
 @media (max-width: 640px) { .resenas li { flex-basis: 88%; } .flechas { display: none; } }
 .precios { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--linea); } .precios li { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--linea); } .precios span { display: block; color: var(--gris); font-size: .95rem; } .precios strong { font: 800 1.25rem var(--titulo); white-space: nowrap; } .ficha .nota { color: var(--gris); font-size: .92rem; }
+
+.lector { max-width: 860px; margin-bottom: 34px; padding: 24px; background: var(--arena-clara); display: flex; gap: 28px; justify-content: space-between; align-items: flex-start; } .lector > div { flex: 1; min-width: 0; } .lector h2 { margin-bottom: 4px; } .lector input[type=file] { margin-top: 14px; max-width: 100%; } .lector img { width: 150px; display: block; } .lector ul { margin: 0; padding-left: 20px; } .lector p { margin-block: 10px 6px; }
+@media (max-width: 560px) { .lector { flex-direction: column; } }
