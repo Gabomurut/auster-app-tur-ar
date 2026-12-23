@@ -64,6 +64,13 @@
       "when": 1798032918505,
       "tag": "0008_foto_miami",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798033178838,
+      "tag": "0009_portada_caribe",
+      "breakpoints": true
     }
   ]
 }

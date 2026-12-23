@@ -26,7 +26,7 @@ export const ajustesIniciales: Ajustes = {
 export const bannerInicial: typeof banners.$inferInsert = {
   titulo: "Elegí el destino. Del resto nos ocupamos nosotros.",
   bajada: "Paquetes, salidas grupales y viajes a medida por Argentina y el mundo.",
-  imagen: `${nube}/v1756168883/calafate-main_jlfn7c.png`,
+  imagen: `${nube}/auster-viajes/portada-caribe.jpg`,
   botonTexto: "Ver viajes",
   botonUrl: "/viajes",
 };
