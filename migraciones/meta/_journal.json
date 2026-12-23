@@ -71,6 +71,13 @@
       "when": 1798033178838,
       "tag": "0009_portada_caribe",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798033560686,
+      "tag": "0010_natal",
+      "breakpoints": true
     }
   ]
 }
