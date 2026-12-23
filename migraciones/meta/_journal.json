@@ -57,6 +57,13 @@
       "when": 1798032834916,
       "tag": "0007_cifras",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798032918505,
+      "tag": "0008_foto_miami",
+      "breakpoints": true
     }
   ]
 }
